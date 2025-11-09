@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Duarte's Store - Loja de Electrónicos</title>
+  <meta name="description" content="Duarte's Store — venda de eletrónicos e acessórios" />
+  <style>
+    :root {
+      --accent-light: #d4af37; /* dourado */
+      --accent-dark: #d4af37;
+      --text-light: #111;
+      --text-dark: #fff;
+      --bg-light: #f5f5f5;
+      --bg-dark: #111;
+      --muted-light: #6b7280;
+      --muted-dark: #aaa;
+    }
+
+    /* modo automático claro/escuro */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: var(--bg-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --accent: var(--accent-light);
+      }
+    }
+
+    /* Reset + estilos */
+    * { box-sizing: border-box; }
+    body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0; color: var(--text); background: var(--bg); }
+    header { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:1px solid #eee; }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo { width:44px; height:44px; border-radius:8px; background: var(--accent); display:grid; place-items:center; color:#fff; font-weight:700; font-size:18px; }
+    nav a { margin-left:14px; color: var(--muted); text-decoration:none; }
+    main { padding:24px; max-width:1100px; margin:0 auto; }
+    .hero { display:flex; gap:24px; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .hero h1 { margin:0; font-size:24px; }
+    .search { flex:1; margin-left:12px; }
+    .search input { width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; }
+
+    /* Products grid */
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+    .card { border:1px solid #eee; border-radius:12px; padding:12px; background: var(--bg); display:flex; flex-direction:column; color: var(--text); }
+    .card img { width:100%; height:160px; object-fit:cover; border-radius:8px; }
+    .card h3 { font-size:16px; margin:8px 0 4px; }
+    .price { font-weight:700; }
+    .muted { color: var(--muted); font-size:13px; }
+    .actions { margin-top:auto; display:flex; gap:8px; }
+    button { cursor:pointer; padding:8px 10px; border-radius:8px; border:0; }
+    .btn-primary { background: var(--accent); color:#fff; }
+    .btn-outline { background:#fff; border:1px solid #ddd; }
+
+    /* Cart */
+    .cart-toggle { position:relative; }
+    .cart-bubble { position:absolute; top:-8px; right:-8px; background:#ef4444; color:#fff; padding:4px 7px; border-radius:999px; font-size:12px; }
+    .cart-panel { position:fixed; right:18px; top:80px; width:360px; max-height:70vh; overflow:auto; border:1px solid #eee; background:#fff; padding:14px; border-radius:12px; box-shadow:0 10px 30px rgba(2,6,23,0.08); display:none; }
+    .cart-item { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+    .cart-item img { width:56px; height:40px; object-fit:cover; border-radius:6px; }
+    .qty { display:flex; gap:6px; align-items:center; }
+
+    footer { padding:20px; text-align:center; color:var(--muted); font-size:14px; }
+
+    @media (max-width:600px) {
+      .hero { flex-direction:column; align-items:flex-start; }
+      .cart-panel { right:10px; left:10px; width:auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <div style="font-weight:700">Duarte's Store</div>
+        <div class="muted" style="font-size:12px">Eletrónicos • Acessórios • Gadgets</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <nav>
+        <a href="#">Produtos</a>
+        <a href="#about">Sobre</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+      <div class="cart-toggle">
+        <button id="cartBtn" aria-label="Abrir carrinho">Carrinho 🧾</button>
+        <span class="cart-bubble" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Bem-vindo à Duarte's Store</h1>
+      <div class="search">
+        <input type="text" placeholder="Pesquisar produtos..." />
+      </div>
+    </div>
+    <div class="grid" id="productGrid">
+      <!-- Produtos serão adicionados aqui -->
+    </div>
+  </main>
+
+  <footer>
+    Duarte's Store © 2025. Todos os direitos reservados.
+  </footer>
+</body>
+</html>
